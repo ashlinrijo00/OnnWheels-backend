@@ -1,0 +1,9 @@
+-- AlterTable
+ALTER TABLE `customer` ADD COLUMN `address` VARCHAR(191) NULL,
+    ADD COLUMN `dob` DATETIME(3) NULL,
+    ADD COLUMN `docType` VARCHAR(191) NULL,
+    ADD COLUMN `documentImage` VARCHAR(191) NULL,
+    ADD COLUMN `idNumber` VARCHAR(191) NULL,
+    ADD COLUMN `matchScore` INTEGER NULL DEFAULT 0,
+    ADD COLUMN `profileImage` VARCHAR(191) NULL,
+    ADD COLUMN `totalRides` INTEGER NOT NULL DEFAULT 0;

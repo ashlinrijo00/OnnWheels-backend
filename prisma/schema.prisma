@@ -23,13 +23,26 @@ model Customer {
   email         String?  @unique
   phone         String   @unique
   passwordHash  String
+
   role          String   @default("CUSTOMER")
   status        String   @default("ACTIVE")
   walletBalance Decimal  @default(0.0)
   kycStatus     String   @default("PENDING")
+
+  // NEW KYC / profile fields
+  dob            DateTime?   // store ISO date
+  address        String?
+  idNumber       String?     // remove @unique if duplicates possible
+  docType        String?
+  profileImage   String?
+  documentImage  String?
+  matchScore     Int?        @default(0)
+  totalRides     Int         @default(0)
+
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 }
+
 
 model AuditLog {
   id        String   @id @default(uuid())

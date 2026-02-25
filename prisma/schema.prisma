@@ -44,6 +44,7 @@ model Customer {
 }
 
 
+
 model AuditLog {
   id        String   @id @default(uuid())
   actorId   Int      
@@ -53,3 +54,127 @@ model AuditLog {
   createdAt DateTime @default(now())
 }
 
+model EV {
+  id             String   @id @default(uuid())
+  name           String
+  description    String?
+  registration   String
+  engineNumber   String?
+  chasisNumber   String
+  gps            String?
+  kmsDriven      Float    @default(0.0)
+  insurance      String?
+  rc             String?
+  permitNumber   String?
+  category       String?
+  city           String?
+  hub            String?
+
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Product {
+  id          Int      @id @default(autoincrement())
+  name        String
+  category    String
+  quantity    Int
+  price       Float
+  description String?
+  image       String?
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Brand {
+  id        String         @id @default(uuid())
+  name      String         @unique
+  models    VehicleModel[]
+
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+}
+
+model VehicleModel {
+  id               String   @id @default(uuid())
+  businessCity     String?
+  brandId          String
+  brand            Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  modelName        String
+  fuelType         String?
+  yearOfMaking     Int?
+  topSpeed         Int?
+  kerbWeight       Int?
+  rangeKm          Int?
+  seats            Int?
+  transmissionType String?
+  batteryCapacity  Float?
+  chargingOptions  String?
+  chargingCost     Float?
+
+  price            ModelPrice? // One-to-one relation
+
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model ModelPrice {
+  id                     String   @id @default(uuid())
+  vehicleModelId         String   @unique // Foreign key
+  vehicleModel           VehicleModel @relation(fields: [vehicleModelId], references: [id], onDelete: Cascade)
+
+  wdMinHours             Int?
+  wdPerHourPrice         Float?
+  wdPerHourKm            Float?
+  wdExcessHourPenalty    Float?
+  wdExcessKmPenalty      Float?
+  wdDiscount             Float?
+
+  weMinHours             Int?
+  wePerHourPrice         Float?
+  wePerHourKm            Float?
+  weExcessHourPenalty    Float?
+  weExcessKmPenalty      Float?
+  weDiscount             Float?
+
+  wdPerDayPrice          Float?
+  wdPerDayKm             Float?
+  wdDayExcessHourPenalty Float?
+  wdDayExcessKmPenalty   Float?
+  wdDayDiscount          Float?
+
+  wePerDayPrice          Float?
+  wePerDayKm             Float?
+  weDayExcessHourPenalty Float?
+  weDayExcessKmPenalty   Float?
+  weDayDiscount          Float?
+
+  weekPerWeekPrice       Float?
+  weekKm                 Float?
+  weekExcessHourPenalty  Float?
+  weekExcessKmPenalty    Float?
+  weekDiscount           Float?
+
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+}
+
+model City {
+  id          String   @id @default(uuid())
+  name        String
+  state       String?
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Place {
+  id          String   @id @default(uuid())
+  name        String
+  address     String?
+  city        String?
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
